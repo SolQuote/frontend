@@ -1,0 +1,147 @@
+/* SolQuote design tokens — lifted from the approved Claude Design prototype. */
+
+:root {
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --ink: #1B2430;
+  --muted: #5A6474;
+  --faint: #667380; /* AA-contrast for the small sizes it is used at */
+  --disabled: #B4BAC5;
+  --line: #E3E7EC;
+  --line-strong: #C6CCD6;
+  --row-line: #EEF1F4;
+
+  --amber: #E8930C;
+  --amber-hover: #CF820A;
+  --amber-ink: #8A5A08;
+  --amber-bg: #FBF1DE;
+  --amber-bg-soft: #FDF7EC;
+  --amber-bg-flash: #FBF1E2;
+  --amber-line: #EAD6A8;
+  --amber-dot: #B97C10;
+
+  --green-bg: #EDF6F0;
+  --green-line: #BFDCCB;
+  --green-ink: #1F6B47;
+  --green-dot: #1F8A5B;
+
+  --red-bg: #FAE9E7;
+  --red-line: #EBC0BA;
+  --red-ink: #9A2E22;
+  --red-dot: #C0392B;
+
+  --blue-bg: #E8EEF8;
+  --blue-ink: #2C5A9E;
+
+  --canvas: #39424E;
+  --ground: #4A5344;
+
+  --font: 'Archivo', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; font-variant-numeric: tabular-nums; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--amber-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+a:hover { color: #5f3d04; }
+
+input, button, select { font-family: var(--font); }
+input[type='range'] { accent-color: var(--amber); }
+
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+@keyframes sq-pulse { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+@keyframes sq-pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes sq-recount { 0% { background: var(--amber-bg-flash); } 100% { background: var(--amber-bg-soft); } }
+@keyframes sq-spin { to { transform: rotate(360deg); } }
+
+/* ---------- interaction layer (hover/active/focus) ----------
+   Inline styles own layout + color; these classes only touch properties the
+   inline styles never set (filter, transform, box-shadow, outline), so they
+   compose safely with every component. */
+.i { transition: filter .15s ease, transform .15s ease, box-shadow .15s ease,
+                 background-color .15s ease, border-color .15s ease, opacity .15s ease; }
+.hv-dim:hover { filter: brightness(.94); }
+.hv-dim:active { filter: brightness(.88); }
+.hv-raise:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(27,36,48,.13); }
+.hv-raise:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(27,36,48,.10); }
+.hv-row:hover { background-color: #F6F8FA; }
+.focus-ring:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+button:disabled.hv-dim:hover { filter: none; }
+
+/* ---------- form controls ---------- */
+input[type='range'].range {
+  -webkit-appearance: none; appearance: none;
+  height: 5px; border-radius: 999px; background: var(--line); outline: none;
+}
+input[type='range'].range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #FFF; border: 2.5px solid var(--amber);
+  box-shadow: 0 1px 4px rgba(27,36,48,.28); cursor: grab;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+input[type='range'].range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type='range'].range:active::-webkit-slider-thumb { cursor: grabbing; box-shadow: 0 0 0 6px rgba(232,147,12,.15); }
+input[type='range'].range::-moz-range-track { height: 5px; border-radius: 999px; background: var(--line); }
+input[type='range'].range::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%; background: #FFF;
+  border: 2.5px solid var(--amber); box-shadow: 0 1px 4px rgba(27,36,48,.28); cursor: grab;
+}
+select.select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235A6474' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  padding-right: 32px !important; cursor: pointer;
+}
+
+/* ---------- motion vocabulary (fast, eased, meaningful) ---------- */
+@keyframes screenIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.screen-enter { animation: screenIn .22s cubic-bezier(.2, .7, .3, 1) both; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+.rise { animation: riseIn .32s cubic-bezier(.2, .7, .3, 1) both; }
+
+@keyframes svgIn { from { opacity: 0; } to { opacity: 1; } }
+.svg-in { animation: svgIn .35s ease both; }
+
+@keyframes faceIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.face-in { transform-box: fill-box; transform-origin: center; animation: faceIn .5s cubic-bezier(.2, .7, .3, 1) both; }
+
+@keyframes panelIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.panel-in { transform-box: fill-box; transform-origin: center; animation: panelIn .3s cubic-bezier(.2, .7, .3, 1) both; }
+
+@keyframes dashMarch { to { stroke-dashoffset: -24; } }
+.dash-march { animation: dashMarch 1.4s linear infinite; }
+
+@keyframes unlockPulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 147, 12, .5); }
+  100% { box-shadow: 0 0 0 16px rgba(232, 147, 12, 0); }
+}
+.gate-unlock { animation: unlockPulse .65s ease-out 2; }
+
+@keyframes shimmerSweep { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.shimmer {
+  background: linear-gradient(90deg, #EAEDF1 25%, #F7F8FA 50%, #EAEDF1 75%);
+  background-size: 200% 100%; animation: shimmerSweep 1.15s linear infinite;
+  border-radius: 6px; color: transparent !important;
+}
+
+@keyframes scanSweep { 0% { top: -6%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 102%; opacity: 0; } }
+
+.bar-track { height: 6px; border-radius: 999px; background: rgba(232, 147, 12, .18); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--amber); transition: width .6s cubic-bezier(.2, .7, .3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
